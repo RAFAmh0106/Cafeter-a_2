@@ -9,8 +9,8 @@ namespace Cafetería
             List<Bebida> pedido = new List<Bebida>();
 
             //Agregar bebidas calientes
-            pedido.Add(new BebidaCaliente("Cafe Americano", "Grande", 90.5f, 45.00f));
-            pedido.Add(new BebidaCaliente("Chocolate Caliente espeso", "Mediano", 85.6f, 60.00f));
+            pedido.Add(new BebidaCaliente("Cafe Americano", "Grande", 90.0f, 45.00f));
+            pedido.Add(new BebidaCaliente("Atole de Guayaba", "Mediano", 85.6f, 60.00f));
             pedido.Add(new BebidaCaliente("Té chai latte", "Grande", 92.0f, 70.00f));
             //Agregar bebidas frias
             pedido.Add(new BebidaFrio("Frrape de capuchino", "Mediano", 5, 70.00f));

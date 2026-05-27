@@ -57,6 +57,7 @@ namespace Cafetería
         public void Descuento(float descuento)
         {
             Precio = Precio * (1 - (descuento/ 100));
+            precio= precio- descuento;
         }
     }
 }

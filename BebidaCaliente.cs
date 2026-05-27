@@ -22,7 +22,7 @@ namespace Cafetería
 
         public override string Preparar()
         {
-           return "Estamos preparando un:" + Nombre + " Caliente a una temperatura de:" + Temperatura + "°C Tamaño:" + Tamaño;
+           return "Estamos preparando un:" + Nombre + " Caliente a una temperatura de:" + Temperatura + "°C Tamaño:" + Tamaño + " Precio: $" + Precio.ToString("0.00");
         }
     }
 }
