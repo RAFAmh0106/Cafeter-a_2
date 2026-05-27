@@ -1,60 +1,40 @@
 ﻿using System.Security.Cryptography.X509Certificates;
-
+using System.Collections.Generic;
 namespace Cafetería
 {
     internal class Program
     {
         static void Main(string[] args)
         {
-            //variables
-            string nombre;
-            string tamaño;
-            double precio;
+            List<Bebida> pedido = new List<Bebida>();
 
-            //Bebida1
-            Console.WriteLine("Ingrese los datos de la bebida 1");
-            Console.Write("Nombre:");
-            nombre = Console.ReadLine();
-            Console.Write("Tamaño:");
-            tamaño= Console.ReadLine();
-            Console.Write("Precio:");
-            precio= Convert.ToDouble(Console.ReadLine());
+            //Agregar bebidas calientes
+            pedido.Add(new BebidaCaliente("Cafe Americano", "Grande", 90.5f, 45.00f));
+            pedido.Add(new BebidaCaliente("Chocolate Caliente espeso", "Mediano", 85.6f, 60.00f));
+            pedido.Add(new BebidaCaliente("Té chai latte", "Grande", 92.0f, 70.00f));
+            //Agregar bebidas frias
+            pedido.Add(new BebidaFrio("Frrape de capuchino", "Mediano", 5, 70.00f));
+            pedido.Add(new BebidaFrio("Té Helado de durazno", "Grande", 9, 60.00f));
 
-            Bebida bebida1 = new Bebida(nombre, tamaño, precio);
+            float total = 0;
 
-            Console.WriteLine("\n Ingrese los datos de la bebida 2");
-            Console.Write("Nombre:");
-            nombre = Console.ReadLine();
-            Console.Write("Tamaño:");
-            tamaño = Console.ReadLine();
-            Console.Write("Precio:");
-            precio = Convert.ToDouble(Console.ReadLine());
+            foreach(Bebida bebida in pedido)
+            {
+                Console.WriteLine(bebida.Preparar());
+                if(bebida is BebidaCaliente caliente)
+                {
+                    if(caliente.temperatura > 88)
+                    {
+                        Console.WriteLine("[!] ADVERTENCIA: ¡Cuidado, bebida muy caliente!");
+                    }
+                }
 
-            Bebida bebida2 = new Bebida(nombre, tamaño, precio);
+                total += bebida.Precio;
+                Console.WriteLine();
+            }
 
-            Console.WriteLine("\n Ingrese los datos de la bebida 3");
-            Console.Write("Nombre:");
-            nombre = Console.ReadLine();
-            Console.Write("Tamaño:");
-            tamaño = Console.ReadLine();
-            Console.Write("Precio:");
-            precio = Convert.ToDouble(Console.ReadLine());
-
-            Bebida bebida3 = new Bebida(nombre, tamaño, precio);
-
-            //Aplicar descuento
-            bebida1.AplicarDescuento(10);
-            //Preparar bebidas
-            bebida1.Preparar();
-            bebida2.Preparar();
-            bebida3.Preparar();
-
-            //Mostrar descripcion de las bebidas
-            Console.WriteLine("\n===Descripción de las bebidas:===");
-            bebida1.MostrarDescripcion();
-            bebida2.MostrarDescripcion();
-            bebida3.MostrarDescripcion();
-
+            //Total del pedido
+            Console.WriteLine("Total del pedido: $" + total.ToString("0.00"));
         }
 
     }

@@ -9,34 +9,54 @@ namespace Cafetería
         //Atributos
         private string nombre;
         private string tamaño;
-        private double precio;
+        private float precio;
 
-        //Contructor 
-        public Bebida(string nombre, string tamaño, double precio)
+        public string Nombre
         {
-            this.nombre = nombre;
-            this.tamaño = tamaño;
-            this.precio = precio;
+            get { return nombre; }
+            set { nombre = value; }
         }
 
-        //Metodo para preparar
-        public void Preparar()
+        public string Tamaño
         {
-            Console.WriteLine("\n Preparando:" + nombre + "Tamaño:" + tamaño + "Precio:" + precio);
+            get { return tamaño; }
+            set { tamaño = value; }
+        }
+
+        public float Precio
+        {
+            get { return precio; }
+            set
+            {
+                if(value > 0)
+                {
+                    precio = value;
+                }
+                else
+                {
+                    Precio = -1;
+                }
+            }
+        }
+
+        //Constructor
+        public Bebida(string _nombre, string _tamaño, float _precio)
+        {
+            Nombre = _nombre;
+            Tamaño = _tamaño;
+            Precio = _precio;
+        }
+
+        //Metodo virtual
+        public virtual string Preparar()
+        {
+            return "Estamos preparando un:" + Nombre + "de tamaño:" + Tamaño;
         }
 
         //Metodo para aplicar descuento
-        public void AplicarDescuento(double porcentaje)
+        public void Descuento(float descuento)
         {
-            double descuento = 0;
-            descuento = precio * (porcentaje / 100);
-            precio = precio - descuento;
-        }
-
-        //Metodo para mostrar descripcion
-        public void MostrarDescripcion()
-        {
-            Console.WriteLine($"Esto es un {nombre} de tamaño {tamaño} con un precio de ${precio}");
+            Precio = Precio * (1 - (descuento/ 100));
         }
     }
 }
